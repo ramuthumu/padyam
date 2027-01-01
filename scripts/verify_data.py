@@ -55,8 +55,7 @@ def main() -> int:
                 errors.append(f"padyam {it.get('n')}: near-duplicate of padyam {other_n}")
         normalized.append((it.get("n"), text))
     for rel in ("index.html", "about.html", "assets/style.css", "assets/app.js",
-                "assets/fonts/notoseriftelugu.ttf", "assets/fonts/notosanstelugu.ttf",
-                "assets/fonts/balootammudu2.ttf"):
+                "assets/fonts/notosanstelugu.ttf", "assets/fonts/notosanstelugu-OFL.txt"):
         if not (ROOT / rel).is_file():
             errors.append(f"missing file {rel}")
     if errors:

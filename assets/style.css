@@ -1,56 +1,29 @@
-/* పద్యం — warm archival paper, ink, one kumkum accent. */
-@font-face {
-  font-family: "Noto Serif Telugu";
-  src: url("fonts/notoseriftelugu.ttf") format("truetype");
-  font-weight: 400 700;
-  font-display: swap;
-}
+/* పద్యం — minimal, readable, near-monochrome editorial theme.
+   Palette: warm paper, ink, one muted accent. One bundled font: Noto Sans Telugu. */
 @font-face {
   font-family: "Noto Sans Telugu";
   src: url("fonts/notosanstelugu.ttf") format("truetype");
-  font-weight: 400 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Baloo Tammudu 2";
-  src: url("fonts/balootammudu2.ttf") format("truetype");
-  font-weight: 400 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("fonts/plus_jakarta_sans_variable.ttf") format("truetype");
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
-  --paper: #faf6ee;
-  --surface: #fffdf8;
-  --ink: #211b12;
-  --ink-soft: #72634d;
-  --accent: #b3471f;
-  --accent-deep: #8f3413;
-  --accent-soft: #f4e4d7;
-  --line: #e5dccb;
-  --line-strong: #d6c9b3;
-  --focus: #1f5fe0;
-  --shadow: 0 1px 2px rgba(33, 27, 18, 0.04), 0 8px 24px rgba(33, 27, 18, 0.03);
+  --paper: #faf9f6;
+  --ink: #171614;
+  --ink-2: #5e5a53;
+  --line: #e6e2da;
+  --accent: #8f3a22;
+  --focus: #171614;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #14110c;
-    --surface: #1c1812;
-    --ink: #f3ebdd;
-    --ink-soft: #c4b49d;
-    --accent: #e8965b;
-    --accent-deep: #f2a877;
-    --accent-soft: #2a2118;
-    --line: #332b20;
-    --line-strong: #44392b;
-    --focus: #8fb6ff;
-    --shadow: none;
+    --paper: #121110;
+    --ink: #efece7;
+    --ink-2: #a39e95;
+    --line: #2b2926;
+    --accent: #d08a72;
+    --focus: #efece7;
   }
 }
 
@@ -60,10 +33,14 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16.5px;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+::selection { background: var(--line); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -74,162 +51,154 @@ body {
   background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 8px; z-index: 10;
 }
 .skip:focus { left: 12px; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
 
-a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-a:hover { border-bottom-color: currentColor; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
 
 /* Masthead */
 .masthead { border-bottom: 1px solid var(--line); }
 .masthead-inner {
-  max-width: 880px; margin: 0 auto; padding: 22px 24px;
+  max-width: 780px; margin: 0 auto; padding: 22px 24px 20px;
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
 }
 .brand {
-  font-family: "Baloo Tammudu 2", "Noto Sans Telugu", sans-serif;
-  font-weight: 700; font-size: 30px; line-height: 1;
-  color: var(--ink); letter-spacing: -0.01em; border-bottom: none;
+  font-family: "Noto Sans Telugu", sans-serif;
+  font-weight: 700; font-size: 26px; line-height: 1.1;
+  color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
   display: inline-flex; align-items: baseline;
 }
-.brand:hover { border-bottom: none; }
+.brand:hover { text-decoration: none; }
 .brand-dot { color: var(--accent); margin-left: 2px; }
 .date {
-  font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 13px; color: var(--ink-soft); white-space: nowrap;
+  font-size: 13px; color: var(--ink-2); white-space: nowrap;
 }
 
 /* Stage */
-.stage { max-width: 860px; margin: 0 auto; padding: 38px 24px 0; }
+.stage { max-width: 780px; margin: 0 auto; padding: 38px 24px 0; }
 
 .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .badge {
-  font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 12.5px; font-weight: 600;
-  background: var(--accent-soft); color: var(--accent-deep);
-  padding: 5px 12px 6px; border-radius: 999px;
-  line-height: 1.2;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--ink-2);
+  line-height: 1.3;
+}
+.badge::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); flex: none;
 }
 .index {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px; font-weight: 600;
   font-feature-settings: "tnum";
-  font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
-  color: var(--ink-soft);
+  color: var(--ink-2);
 }
 
 /* Verse */
-.poem { margin: 24px 0 0; }
+.poem { margin: 26px 0 0; }
 .poem-text {
   margin: 0;
   padding-left: 26px;
   border-left: 2px solid var(--accent);
-  font-family: "Noto Serif Telugu", serif;
+  font-family: "Noto Sans Telugu", sans-serif;
   font-weight: 500;
-  font-size: clamp(24px, 3.6vw, 33px);
-  line-height: 1.92;
+  font-size: clamp(23px, 3.2vw, 30px);
+  line-height: 1.9;
   color: var(--ink);
   letter-spacing: normal;
   overflow-wrap: break-word;
 }
 .poem-line { display: block; }
-.poem-line + .poem-line { margin-top: 0.22em; }
+.poem-line + .poem-line { margin-top: 0.28em; }
 .poem-attr {
   margin: 24px 0 0; padding-left: 28px;
   display: flex; align-items: center; gap: 8px;
-  font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 13px; color: var(--ink-soft);
+  font-size: 13px; color: var(--ink-2);
 }
 .attr-name { color: var(--ink); font-weight: 600; }
-.attr-sep { color: var(--accent); }
+.attr-sep { color: var(--ink-2); }
 
-/* Meaning */
+/* Meaning — open, no card */
 .meaning {
-  margin-top: 40px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 22px 26px 24px;
-  box-shadow: var(--shadow);
+  margin-top: 42px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 .meaning h2 {
   margin: 0 0 12px;
-  display: flex; align-items: center; gap: 10px;
   font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 13.5px; font-weight: 700; color: var(--accent);
-}
-.meaning h2::before {
-  content: ""; display: inline-block; width: 18px; height: 2px;
-  background: var(--accent); border-radius: 1px;
+  font-size: 13px; font-weight: 700; color: var(--accent);
+  letter-spacing: normal;
 }
 .meaning p {
   margin: 0;
   font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 17px; line-height: 1.95; color: var(--ink);
-  max-width: 68ch;
+  font-size: 17.5px; font-weight: 400; line-height: 1.95; color: var(--ink);
+  max-width: 66ch;
 }
 .meaning p + p { margin-top: 0.9em; }
 
 /* Actions */
-.actions { margin-top: 24px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.actions { margin-top: 28px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   height: 42px; padding: 0 16px;
-  border-radius: 11px; border: 1px solid var(--line-strong);
+  border-radius: 10px; border: 1px solid var(--line);
   background: transparent; color: var(--ink);
   font-family: "Noto Sans Telugu", sans-serif;
   font-size: 14px; font-weight: 600;
-  cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  cursor: pointer; text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
 }
-.btn:hover { border-color: var(--accent); color: var(--accent-deep); }
+.btn:hover { border-color: var(--ink); }
 .btn:active { transform: translateY(0.5px); }
 .btn-primary {
-  background: var(--accent); border-color: var(--accent); color: #fff8f0;
+  background: var(--ink); border-color: var(--ink); color: var(--paper);
 }
-.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff8f0; }
+.btn-primary:hover { border-color: var(--ink); opacity: 0.88; }
 .source-link {
   margin-left: auto;
-  font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 13px; color: var(--ink-soft);
+  font-size: 13px; color: var(--ink-2);
+  text-decoration: none; border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
 }
-.source-link:hover { color: var(--accent); }
+.source-link:hover { color: var(--ink); border-bottom-color: var(--ink); text-decoration: none; }
 
 /* Pager */
 .pager {
-  margin-top: 34px; padding-top: 20px;
+  margin-top: 38px; padding-top: 18px;
   border-top: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .pager-btn {
   border: none; background: transparent; cursor: pointer;
   font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 15px; font-weight: 600; color: var(--ink-soft);
-  padding: 8px 10px; border-radius: 10px;
-  transition: color 0.15s ease, background 0.15s ease;
+  font-size: 15px; font-weight: 600; color: var(--ink-2);
+  padding: 8px 6px; border-radius: 6px;
+  transition: color 0.15s ease;
 }
-.pager-btn:hover { color: var(--accent-deep); background: var(--accent-soft); }
+.pager-btn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .today-btn {
-  border: 1px solid var(--line-strong); background: transparent;
+  border: 1px solid var(--line); background: transparent;
   border-radius: 999px; padding: 6px 14px;
   font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 12.5px; font-weight: 600; color: var(--accent-deep);
-  cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+  font-size: 12.5px; font-weight: 600; color: var(--accent);
+  cursor: pointer; transition: border-color 0.15s ease;
 }
-.today-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.today-btn:hover { border-color: var(--accent); }
 
 /* Colophon */
 .colophon {
-  margin-top: 42px; padding: 20px 0 64px;
+  margin-top: 40px; padding: 20px 0 64px;
   border-top: 1px solid var(--line);
-  font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 12.5px; color: var(--ink-soft); line-height: 1.8;
+  font-size: 12.5px; color: var(--ink-2); line-height: 1.85;
 }
 .colophon p { margin: 0; }
 .colophon-brand {
   margin-top: 4px !important;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 11.5px; letter-spacing: 0.06em; color: var(--ink-soft);
+  font-size: 11.5px; letter-spacing: 0.04em;
 }
-.colophon a { color: var(--ink-soft); border-bottom: 1px solid var(--line-strong); }
-.colophon a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.colophon a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
+.colophon a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* Toast */
 .toast {
@@ -244,37 +213,38 @@ a:hover { border-bottom-color: currentColor; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .noscript-note {
-  max-width: 860px; margin: 0 auto; padding: 24px;
-  font-size: 14px; color: var(--ink-soft);
+  max-width: 780px; margin: 0 auto; padding: 24px;
+  font-size: 14px; color: var(--ink-2);
 }
 
 /* About page */
-.about { max-width: 680px; margin: 0 auto; padding: 36px 24px 64px; }
+.about { max-width: 700px; margin: 0 auto; padding: 38px 24px 64px; }
 .about h1 {
-  font-family: "Baloo Tammudu 2", "Noto Sans Telugu", sans-serif;
-  font-size: 30px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em;
+  font-family: "Noto Sans Telugu", sans-serif;
+  font-size: 28px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em;
 }
-.about .lede { font-size: 17px; line-height: 1.85; margin: 0 0 18px; }
-.about h2 { font-size: 15px; font-weight: 700; margin: 28px 0 8px; color: var(--accent-deep); }
+.about .lede { font-size: 17.5px; line-height: 1.9; margin: 0 0 22px; }
+.about h2 { font-size: 14px; font-weight: 700; margin: 30px 0 8px; color: var(--accent); }
 .about p, .about li {
   font-family: "Noto Sans Telugu", sans-serif;
-  font-size: 15px; line-height: 1.9; color: var(--ink-soft);
+  font-size: 15.5px; line-height: 1.95; color: var(--ink);
 }
 .about ul { padding-left: 20px; margin: 8px 0; }
-.about .back { margin-top: 28px; display: inline-block; font-size: 14px; font-weight: 600; }
+.about .back { margin-top: 30px; display: inline-block; font-size: 14px; font-weight: 600; }
 
 @media (max-width: 640px) {
-  .masthead-inner { padding: 18px 18px; }
-  .brand { font-size: 27px; }
+  body { font-size: 16px; }
+  .masthead-inner { padding: 18px 18px 16px; }
+  .brand { font-size: 24px; }
   .stage { padding: 28px 18px 0; }
-  .poem-text { padding-left: 18px; font-size: clamp(22px, 6.4vw, 28px); line-height: 1.85; }
+  .poem-text { padding-left: 18px; font-size: clamp(21px, 6vw, 27px); line-height: 1.85; }
   .poem-attr { padding-left: 20px; }
-  .meaning { padding: 18px 18px 20px; border-radius: 16px; margin-top: 30px; }
-  .meaning p { font-size: 16px; line-height: 1.9; }
+  .meaning { margin-top: 32px; padding-top: 20px; }
+  .meaning p { font-size: 16.5px; line-height: 1.95; }
   .source-link { margin-left: 0; width: 100%; margin-top: 2px; }
   .actions { gap: 8px; }
   .btn { flex: 1 1 auto; justify-content: center; }
-  .pager-btn { padding: 8px 4px; font-size: 14px; }
+  .pager-btn { font-size: 14px; padding: 8px 2px; }
   .colophon { padding-bottom: 48px; }
 }
 

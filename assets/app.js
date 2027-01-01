@@ -115,11 +115,10 @@
       ? "పద్యం — ప్రతిరోజూ ఒక సుమతీ పద్యం"
       : `పద్యం ${item.n} — సుమతీ శతకం`;
 
-    // Warm the fonts used by the downloadable card.
+    // Warm the font used by the downloadable card.
     if (document.fonts && document.fonts.load) {
-      document.fonts.load("600 54px 'Noto Serif Telugu'", item.lines.join(" ")).catch(() => {});
-      document.fonts.load("700 56px 'Baloo Tammudu 2'", "పద్యం").catch(() => {});
-      document.fonts.load("400 28px 'Noto Sans Telugu'", "సుమతీ శతకం బద్దెన").catch(() => {});
+      document.fonts.load("500 52px 'Noto Sans Telugu'", item.lines.join(" ")).catch(() => {});
+      document.fonts.load("700 52px 'Noto Sans Telugu'", "పద్యం").catch(() => {});
     }
   }
 
@@ -198,10 +197,9 @@
     if (!document.fonts || !document.fonts.load) return;
     const sample = item.lines.join(" ");
     await Promise.all([
-      document.fonts.load("600 54px 'Noto Serif Telugu'", sample),
-      document.fonts.load("700 56px 'Baloo Tammudu 2'", "పద్యం"),
-      document.fonts.load("400 28px 'Noto Sans Telugu'", "సుమతీ శతకం బద్దెన"),
-      document.fonts.load("600 22px 'Plus Jakarta Sans'", "PADYAM"),
+      document.fonts.load("500 52px 'Noto Sans Telugu'", sample),
+      document.fonts.load("700 52px 'Noto Sans Telugu'", "పద్యం"),
+      document.fonts.load("400 26px 'Noto Sans Telugu'", "సుమతీ శతకం బద్దెన"),
     ]).catch(() => {});
     if (document.fonts.ready) await document.fonts.ready;
   }
@@ -214,11 +212,11 @@
     canvas.height = H;
     const ctx = canvas.getContext("2d");
 
-    const paper = "#FAF6EE";
-    const ink = "#211B12";
-    const soft = "#72634D";
-    const accent = "#B3471F";
-    const line = "#DCCFB8";
+    const paper = "#FAF9F6";
+    const ink = "#171614";
+    const soft = "#5E5A53";
+    const accent = "#8F3A22";
+    const line = "#E6E2DA";
 
     ctx.fillStyle = paper;
     ctx.fillRect(0, 0, W, H);
@@ -227,16 +225,20 @@
     ctx.strokeStyle = line;
     ctx.lineWidth = 2;
     ctx.strokeRect(48, 48, W - 96, H - 96);
-    ctx.strokeStyle = "rgba(179,71,31,0.25)";
+    ctx.strokeStyle = line;
     ctx.lineWidth = 1;
     ctx.strokeRect(60, 60, W - 120, H - 120);
 
     // Header
-    ctx.fillStyle = accent;
-    ctx.font = "700 58px 'Baloo Tammudu 2', 'Noto Sans Telugu', sans-serif";
+    ctx.fillStyle = ink;
+    ctx.font = "700 52px 'Noto Sans Telugu', sans-serif";
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
     ctx.fillText("పద్యం", 104, 158);
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.arc(104 + 152, 150, 7, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.fillStyle = soft;
     ctx.font = "400 26px 'Noto Sans Telugu', sans-serif";
@@ -252,11 +254,11 @@
 
     // Verse, wrapped and optically centred in the body area
     ctx.fillStyle = ink;
-    ctx.font = "600 56px 'Noto Serif Telugu', serif";
+    ctx.font = "500 52px 'Noto Sans Telugu', sans-serif";
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     const maxWidth = W - 208;
-    const lineHeight = 96;
+    const lineHeight = 94;
     const lines = [];
     for (const verseLine of item.lines) {
       for (const wrapped of wrapCanvasLines(ctx, verseLine, maxWidth)) {
@@ -280,18 +282,18 @@
     ctx.lineTo(W - 104, 1142);
     ctx.stroke();
 
-    ctx.fillStyle = soft;
-    ctx.font = "400 28px 'Noto Sans Telugu', sans-serif";
+    ctx.fillStyle = ink;
+    ctx.font = "500 26px 'Noto Sans Telugu', sans-serif";
     ctx.textAlign = "left";
     ctx.fillText("సుమతీ శతకం · బద్దెన", 104, 1198);
 
-    ctx.fillStyle = accent;
-    ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = soft;
+    ctx.font = "400 22px 'Noto Sans Telugu', sans-serif";
     ctx.textAlign = "right";
-    ctx.fillText("పద్యం  ·  " + String(item.n).padStart(2, "0"), W - 104, 1196);
+    ctx.fillText("పద్యం · " + String(item.n).padStart(2, "0"), W - 104, 1196);
 
     ctx.fillStyle = soft;
-    ctx.font = "400 22px 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "400 22px 'Noto Sans Telugu', sans-serif";
     ctx.textAlign = "left";
     ctx.fillText("ప్రతిరోజూ ఒక తెలుగు పద్యం", 104, 1240);
 
