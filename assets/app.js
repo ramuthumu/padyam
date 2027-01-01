@@ -91,7 +91,7 @@
     const isToday = index === todayIndex;
 
     els.dateLabel.textContent = formatDateTe(istDateString());
-    els.badge.textContent = isToday ? "నేటి పద్యం" : "సుమతీ శతకం";
+    els.badge.textContent = isToday ? "నేటి పద్యం" : `పద్యం ${item.n}`;
     els.indexLabel.textContent = `${index + 1} / ${DATA.length}`;
     els.indexLabel.setAttribute("aria-label", `${DATA.length} పద్యాలలో ${index + 1}`);
 
