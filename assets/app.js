@@ -117,8 +117,8 @@
 
     // Warm the font used by the downloadable card.
     if (document.fonts && document.fonts.load) {
-      document.fonts.load("500 52px 'Noto Sans Telugu'", item.lines.join(" ")).catch(() => {});
-      document.fonts.load("700 52px 'Noto Sans Telugu'", "పద్యం").catch(() => {});
+      document.fonts.load("500 54px 'Noto Sans Telugu'", item.lines.join(" ")).catch(() => {});
+      document.fonts.load("700 42px 'Noto Sans Telugu'", "పద్యం").catch(() => {});
     }
   }
 
@@ -197,11 +197,20 @@
     if (!document.fonts || !document.fonts.load) return;
     const sample = item.lines.join(" ");
     await Promise.all([
-      document.fonts.load("500 52px 'Noto Sans Telugu'", sample),
-      document.fonts.load("700 52px 'Noto Sans Telugu'", "పద్యం"),
+      document.fonts.load("500 54px 'Noto Sans Telugu'", sample),
+      document.fonts.load("700 42px 'Noto Sans Telugu'", "పద్యం"),
       document.fonts.load("400 26px 'Noto Sans Telugu'", "సుమతీ శతకం బద్దెన"),
     ]).catch(() => {});
     if (document.fonts.ready) await document.fonts.ready;
+  }
+
+  function drawRule(ctx, x1, x2, y, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x1, y);
+    ctx.lineTo(x2, y);
+    ctx.stroke();
   }
 
   async function drawCard(item) {
@@ -221,81 +230,91 @@
     ctx.fillStyle = paper;
     ctx.fillRect(0, 0, W, H);
 
-    // Double hairline frame
+    // Single hairline frame
     ctx.strokeStyle = line;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(48, 48, W - 96, H - 96);
-    ctx.strokeStyle = line;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(60, 60, W - 120, H - 120);
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(56, 56, W - 112, H - 112);
 
-    // Header
-    ctx.fillStyle = ink;
-    ctx.font = "700 52px 'Noto Sans Telugu', sans-serif";
+    const left = 112;
+    const right = W - 112;
+    const contentWidth = right - left;
+
+    // Header: wordmark + measured accent dot, section name right-aligned
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
-    ctx.fillText("పద్యం", 104, 158);
+    ctx.fillStyle = ink;
+    ctx.font = "700 42px 'Noto Sans Telugu', sans-serif";
+    ctx.fillText("పద్యం", left, 158);
+    const brandWidth = ctx.measureText("పద్యం").width;
     ctx.fillStyle = accent;
     ctx.beginPath();
-    ctx.arc(104 + 152, 150, 7, 0, Math.PI * 2);
+    ctx.arc(left + brandWidth + 14, 150, 5.5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = soft;
-    ctx.font = "400 26px 'Noto Sans Telugu', sans-serif";
+    ctx.font = "400 24px 'Noto Sans Telugu', sans-serif";
     ctx.textAlign = "right";
-    ctx.fillText("సుమతీ శతకం", W - 104, 152);
+    ctx.fillText("సుమతీ శతకం", right, 156);
 
-    ctx.strokeStyle = line;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(104, 198);
-    ctx.lineTo(W - 104, 198);
-    ctx.stroke();
+    const headerRuleY = 196;
+    drawRule(ctx, left, right, headerRuleY, line);
 
-    // Verse, wrapped and optically centred in the body area
+    // Verse: prefer one visual line per pada; shrink slightly for long verses,
+    // then centre the verse + attribution block in the body area.
+    let fontSize = 54;
+    let verseLines = [];
+    const maxVisualLines = Math.max(4, item.lines.length);
+    for (; fontSize >= 42; fontSize -= 2) {
+      ctx.font = `500 ${fontSize}px 'Noto Sans Telugu', sans-serif`;
+      verseLines = [];
+      for (const verseLine of item.lines) {
+        for (const wrapped of wrapCanvasLines(ctx, verseLine, contentWidth)) {
+          verseLines.push(wrapped);
+        }
+      }
+      if (verseLines.length <= maxVisualLines) break;
+    }
+    const verseFont = `500 ${fontSize}px 'Noto Sans Telugu', sans-serif`;
+    ctx.font = verseFont;
+    const lineHeight = Math.round(fontSize * 1.85);
+    const attrGap = 66;
+    const attrBlock = 66;
+    const blockHeight = verseLines.length * lineHeight + attrGap + attrBlock;
+
+    const footerRuleY = 1122;
+    const blockTop = headerRuleY + Math.max(24, (footerRuleY - headerRuleY - blockHeight) / 2);
+    let y = blockTop + fontSize;
     ctx.fillStyle = ink;
-    ctx.font = "500 52px 'Noto Sans Telugu', sans-serif";
+    ctx.font = verseFont;
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
-    const maxWidth = W - 208;
-    const lineHeight = 94;
-    const lines = [];
-    for (const verseLine of item.lines) {
-      for (const wrapped of wrapCanvasLines(ctx, verseLine, maxWidth)) {
-        lines.push(wrapped);
-      }
-    }
-    const bodyTop = 216;
-    const bodyBottom = 1100;
-    const totalHeight = lines.length * lineHeight;
-    let y = bodyTop + Math.max(40, (bodyBottom - bodyTop - totalHeight) / 2) + 60;
-    for (const lineText of lines) {
-      ctx.fillText(lineText, 104, y);
+    for (const lineText of verseLines) {
+      ctx.fillText(lineText, left, y);
       y += lineHeight;
     }
 
-    // Footer
-    ctx.strokeStyle = line;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(104, 1142);
-    ctx.lineTo(W - 104, 1142);
-    ctx.stroke();
-
-    ctx.fillStyle = ink;
-    ctx.font = "500 26px 'Noto Sans Telugu', sans-serif";
-    ctx.textAlign = "left";
-    ctx.fillText("సుమతీ శతకం · బద్దెన", 104, 1198);
-
+    // Attribution block
+    const attrY = y - lineHeight + attrGap;
+    ctx.fillStyle = accent;
+    ctx.fillRect(left, attrY, 42, 3);
     ctx.fillStyle = soft;
-    ctx.font = "400 22px 'Noto Sans Telugu', sans-serif";
+    ctx.font = "400 26px 'Noto Sans Telugu', sans-serif";
+    ctx.fillText("సుమతీ శతకం  ·  బద్దెన", left, attrY + 46);
+
     ctx.textAlign = "right";
-    ctx.fillText("పద్యం · " + String(item.n).padStart(2, "0"), W - 104, 1196);
+    ctx.fillStyle = accent;
+    ctx.font = "600 22px 'Noto Sans Telugu', sans-serif";
+    ctx.fillText("పద్యం " + String(item.n).padStart(2, "0"), right, attrY + 46);
 
+    // Footer
+    drawRule(ctx, left, right, footerRuleY, line);
     ctx.fillStyle = soft;
     ctx.font = "400 22px 'Noto Sans Telugu', sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText("ప్రతిరోజూ ఒక తెలుగు పద్యం", 104, 1240);
+    ctx.fillText("ప్రతిరోజూ ఒక తెలుగు పద్యం", left, 1178);
+    ctx.textAlign = "right";
+    ctx.font = "500 20px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    ctx.fillText("padyam.telugumeme.com", right, 1176);
 
     return canvas;
   }
