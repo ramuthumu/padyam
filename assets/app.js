@@ -25,6 +25,7 @@
     prev: $("prev"),
     next: $("next"),
     today: $("today"),
+    sourceLink: $("source-link"),
     toast: $("toast"),
     canvas: $("card-canvas"),
   };
@@ -102,6 +103,11 @@
     els.meaning.innerHTML = paragraphs
       .map((p) => `<p>${escapeHtml(p.trim())}</p>`)
       .join("");
+
+    if (item.source && els.sourceLink) {
+      els.sourceLink.href = item.source;
+      els.sourceLink.textContent = item.part === 2 ? "మూలం · 2వ భాగం" : "మూలం";
+    }
 
     els.today.hidden = isToday;
     els.poemHeading.textContent = isToday ? "నేటి పద్యం" : `పద్యం ${item.n}`;

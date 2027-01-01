@@ -2,6 +2,7 @@
 """Sanity checks for assets/padyam-data.js and the static site files."""
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import sys
@@ -18,8 +19,8 @@ def main() -> int:
         return 1
     items = json.loads(match.group(1))
     errors: list[str] = []
-    if len(items) < 40:
-        errors.append(f"expected at least 40 padyalu, got {len(items)}")
+    if len(items) < 100:
+        errors.append(f"expected at least 100 padyalu, got {len(items)}")
     seen = set()
     for it in items:
         n = it.get("n")
@@ -36,11 +37,23 @@ def main() -> int:
                 errors.append(f"padyam {n}: empty line")
         if not (it.get("meaning") or "").strip():
             errors.append(f"padyam {n}: missing meaning")
+        if it.get("part") not in (1, 2):
+            errors.append(f"padyam {n}: invalid part {it.get('part')!r}")
+        if not str(it.get("source") or "").startswith("https://te.wikisource.org/wiki/"):
+            errors.append(f"padyam {n}: missing or invalid source URL")
         blob = json.dumps(it, ensure_ascii=False)
         if any(marker in blob for marker in ("[[", "'''", "{{", "}}")):
             errors.append(f"padyam {n}: unparsed wiki markup")
         if "\u200c" in blob or "\u200d" in blob:
             errors.append(f"padyam {n}: stray zero-width joiner")
+    normalized = []
+    for it in items:
+        text = re.sub(r"[^\w\u0c00-\u0c7f]", "", "".join(it.get("lines") or []))
+        text = text.removesuffix("సుమతీ")
+        for other_n, other in normalized:
+            if difflib.SequenceMatcher(None, text, other).ratio() > 0.9:
+                errors.append(f"padyam {it.get('n')}: near-duplicate of padyam {other_n}")
+        normalized.append((it.get("n"), text))
     for rel in ("index.html", "about.html", "assets/style.css", "assets/app.js",
                 "assets/fonts/notoseriftelugu.ttf", "assets/fonts/notosanstelugu.ttf",
                 "assets/fonts/balootammudu2.ttf"):
