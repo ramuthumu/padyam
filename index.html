@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>పద్యం — ప్రతిరోజూ ఒక సుమతీ పద్యం</title>
+<meta name="description" content="ప్రతిరోజూ ఒక సుమతీ శతక పద్యం, దాని భావం. తెలుగులో చదవండి, పంచుకోండి, కార్డుగా సేవ్ చేసుకోండి.">
+<meta name="theme-color" content="#FAF6EE">
+<meta property="og:title" content="పద్యం — ప్రతిరోజూ ఒక సుమతీ పద్యం">
+<meta property="og:description" content="ప్రతిరోజూ ఒక సుమతీ శతక పద్యం, దాని భావం.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/notoseriftelugu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/balootammudu2.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#stage">పద్యానికి వెళ్లండి</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="./" aria-label="పద్యం — మొదటి పేజీ">పద్యం<span class="brand-dot">.</span></a>
+    <span class="date" id="date-label"></span>
+  </div>
+</header>
+
+<main id="stage" class="stage" aria-live="polite">
+  <div class="meta-row">
+    <span class="badge" id="mode-badge">నేటి పద్యం</span>
+    <span class="index" id="index-label"></span>
+  </div>
+
+  <article class="poem" aria-labelledby="poem-heading">
+    <h1 id="poem-heading" class="sr-only">నేటి పద్యం</h1>
+    <p class="poem-text" id="poem" lang="te"></p>
+    <div class="poem-attr">
+      <span class="attr-name">సుమతీ శతకం</span>
+      <span class="attr-sep" aria-hidden="true">·</span>
+      <span class="attr-author">బద్దెన</span>
+    </div>
+  </article>
+
+  <section class="meaning" aria-labelledby="meaning-heading">
+    <h2 id="meaning-heading">భావం</h2>
+    <div id="meaning" lang="te"></div>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" id="share">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1v9M8 1L4.5 4.5M8 1l3.5 3.5M2.5 9.5v4A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      పంపండి
+    </button>
+    <button type="button" class="btn" id="download">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5v9m0 0L4.5 7M8 10.5L11.5 7M2.5 13.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      పద్యం కార్డు
+    </button>
+    <a class="source-link" id="source-link" href="https://te.wikisource.org/wiki/%E0%B0%B8%E0%B1%81%E0%B0%AE%E0%B0%A4%E0%B1%80_%E0%B0%B6%E0%B0%A4%E0%B0%95%E0%B0%AE%E0%B1%81" target="_blank" rel="noopener">మూలం</a>
+  </div>
+
+  <nav class="pager" aria-label="పద్యాల మధ్య దాటండి">
+    <button type="button" class="pager-btn" id="prev" aria-label="మునుపటి పద్యం">
+      <span aria-hidden="true">←</span> మునుపటి
+    </button>
+    <button type="button" class="today-btn" id="today" hidden>నేటి పద్యం</button>
+    <button type="button" class="pager-btn" id="next" aria-label="తరువాతి పద్యం">
+      తరువాత <span aria-hidden="true">→</span>
+    </button>
+  </nav>
+
+  <footer class="colophon">
+    <p>సుమతీ శతకం (బద్దెన, 13వ శతాబ్దం) — తెలుగు వికీసోర్స్ నుండి. <a href="https://te.wikisource.org/wiki/%E0%B0%B8%E0%B1%81%E0%B0%AE%E0%B0%A4%E0%B1%80_%E0%B0%B6%E0%B0%A4%E0%B0%95%E0%B0%AE%E0%B1%81" target="_blank" rel="noopener">మూలపాఠం</a> · <a href="./about.html">సమాచారం</a></p>
+    <p class="colophon-brand">పద్యం · Sontha Labs</p>
+  </footer>
+</main>
+
+<noscript>
+  <p class="noscript-note">ఈ పేజీని చూడటానికి JavaScript కావాలి. పద్యాలన్నీ <a href="https://te.wikisource.org/wiki/%E0%B0%B8%E0%B1%81%E0%B0%AE%E0%B0%A4%E0%B1%80_%E0%B0%B6%E0%B0%A4%E0%B0%95%E0%B0%AE%E0%B1%81">తెలుగు వికీసోర్స్</a>లో ఉన్నాయి.</p>
+</noscript>
+
+<canvas id="card-canvas" hidden></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/padyam-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
